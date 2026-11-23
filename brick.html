@@ -31,46 +31,37 @@
     <h1>万里砖</h1>
     <p class="desc">干货与作品。方法、模板、项目、成品 —— 凡是实打实做出来、能直接拿去用的东西，都砌在这里。</p>
     <div class="meta">
-      <span>共 0 块</span>
-      <span>持续添砖中</span>
+      <span>共 1 块</span>
+      <span>持续添砖中 · 每块可跳原文</span>
     </div>
   </div>
 </header>
 
 <section>
   <div class="wrap">
-    <div class="slots">
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">第 1 块砖 · 待填充</div>
-        <div class="hint">放一个作品：标题、一句话说明它解决什么问题、链接</div>
-      </div>
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">第 2 块砖 · 待填充</div>
-        <div class="hint">可以是一个工具、一份模板、一份清单</div>
-      </div>
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">第 3 块砖 · 待填充</div>
-        <div class="hint">先留空也没关系，砖是慢慢烧出来的</div>
+    <div class="postlist">
+      <div class="post">
+        <span class="post-num">01</span>
+        <span class="post-title">我开始用 Obsidian 了：不只是记笔记，而是建立自己的知识网络</span>
+        <a class="post-link" href="https://mp.weixin.qq.com/s/bXbzbLYXEoWQgsG1q_CQvA"
+           target="_blank" rel="noopener noreferrer">微信阅读 ↗</a>
       </div>
     </div>
 
     <div class="note">
-      这一页目前是<b>空骨架</b>：原作者的具体作品已全部清空，只留下版式与砖位。往后的每一块砖，都由你自己写进去。
+      第一块砖已经砌上。想再添一块：复制下面示例里的 <b>&lt;div class="post"&gt;</b> 结构，接在列表末尾，改编号、标题和链接即可。
     </div>
 
     <details class="snippet">
       <summary>如何往这里添一块砖</summary>
       <div class="snippet-body">
         <p>把下面的结构复制到 <code>brick.html</code> 的 <code>&lt;div class="slots"&gt;</code> 里面，替换成你的文字，就会自动排成卡片：</p>
-        <pre><code>&lt;article class="tile"&gt;
-  &lt;div class="tile-num"&gt;01&lt;/div&gt;
-  &lt;h3&gt;作品标题&lt;/h3&gt;
-  &lt;p&gt;一句话说明它解决什么问题、你做了什么。&lt;/p&gt;
-  &lt;span class="tile-tag"&gt;干货&lt;/span&gt;
-&lt;/article&gt;</code></pre>
+        <pre><code>&lt;div class="post"&gt;
+  &lt;span class="post-num"&gt;02&lt;/span&gt;
+  &lt;span class="post-title"&gt;作品标题&lt;/span&gt;
+  &lt;a class="post-link" href="作品链接"
+     target="_blank" rel="noopener noreferrer"&gt;微信阅读 ↗&lt;/a&gt;
+&lt;/div&gt;</code></pre>
         <p>想加链接，把 <code>&lt;article&gt;</code> 换成 <code>&lt;a class="tile" href="链接地址"&gt;</code> 即可。</p>
       </div>
     </details>
