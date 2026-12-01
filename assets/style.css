@@ -273,6 +273,11 @@ section{padding:88px 0}
 .about-list li span:first-child{color:var(--ink-soft)}
 .about-list li span:last-child{color:var(--ink);font-weight:600}
 .about-list .pending{color:var(--ink-faint);font-weight:400;font-style:italic}
+.about-list .stat-num{
+  color:var(--brick);font-weight:700;font-size:16px;
+  font-variant-numeric:tabular-nums;line-height:1;
+  display:inline-block;min-width:1.2em;text-align:right;
+}
 
 /* ===================== 栏目页头 ===================== */
 .page-head{

@@ -114,3 +114,44 @@
   tick();
   setInterval(tick, 1000);
 })();
+
+/* ==========================================================
+   城池档案 · 自动统计（页面加载时抓取各栏目页文章数）
+   统计 .postlist 内的 .post 条数；失败时回退到页面 head 的「共 N」
+   以后往栏目页加文章，首页数字自动更新，无需手动改。
+   ========================================================== */
+(function () {
+  var items = [
+    { id: 'statBrick',  url: 'brick.html',  fallback: 5 },
+    { id: 'statBeacon', url: 'beacon.html', fallback: 1 },
+    { id: 'statNotes',  url: 'notes.html',  fallback: 0 }
+  ];
+
+  function countFromHtml(html) {
+    try {
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var n = doc.querySelectorAll('.postlist .post').length;
+      return n; // 0 也是合法结果，正常显示
+    } catch (e) { return -1; }
+  }
+
+  items.forEach(function (item) {
+    var el = document.getElementById(item.id);
+    if (!el) return;
+    var cached = null;
+    try { cached = localStorage.getItem('stat-' + item.id); } catch (e) {}
+    var initial = cached !== null ? cached : item.fallback;
+    el.textContent = initial; // 先显示缓存/兜底值（保证 0 也显示、不空白）
+    fetch(item.url, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : null; })
+      .then(function (html) {
+        if (!html) return;
+        var n = countFromHtml(html);
+        if (n >= 0) {
+          el.textContent = n;
+          try { localStorage.setItem('stat-' + item.id, n); } catch (e) {}
+        }
+      })
+      .catch(function () { /* 本地 file:// 等禁 fetch 场景，保留缓存/兜底值 */ });
+  });
+})();
