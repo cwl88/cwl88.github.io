@@ -213,20 +213,6 @@ nav.scrolled{border-bottom-color:var(--line);box-shadow:var(--shadow-nav)}
 /* 城墙剪影 */
 .skyline{position:absolute;left:0;right:0;bottom:0;z-index:2;pointer-events:none;line-height:0}
 .skyline svg{display:block;width:100%;height:auto}
-.wall-strip{
-  position:absolute;left:0;right:0;bottom:0;height:74px;z-index:2;pointer-events:none;
-  background-image:
-    linear-gradient(180deg,rgba(165,177,198,.15),rgba(165,177,198,0) 8px),
-    repeating-linear-gradient(0deg,rgba(150,160,180,.045) 0 24px,transparent 24px 48px),
-    repeating-linear-gradient(0deg,rgba(142,154,174,.13) 0 1px,transparent 1px 24px),
-    repeating-linear-gradient(90deg,rgba(142,154,174,.10) 0 1px,transparent 1px 45px),
-    linear-gradient(180deg,var(--night-2),var(--night) 60%);
-}
-.wall-crenel{
-  position:absolute;left:0;right:0;bottom:66px;height:16px;z-index:2;
-  background:repeating-linear-gradient(90deg,var(--night) 0 22px,transparent 22px 40px);
-  pointer-events:none;
-}
 
 /* ===================== 栏目总览 ===================== */
 section{padding:88px 0}
