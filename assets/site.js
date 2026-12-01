@@ -135,23 +135,83 @@
     } catch (e) { return -1; }
   }
 
+  /* 里程表滚动：从 0 快速滚到目标值 */
+  function rollTo(el, target, duration) {
+    target = Math.max(0, parseInt(target, 10) || 0);
+    duration = duration || 900;
+    if (target === 0) { el.textContent = '0'; return; } // 0 直接显示，不空转
+    var start = null;
+    function step(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3); // easeOutCubic 先快后慢
+      el.textContent = Math.round(eased * target);
+      if (p < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    }
+    requestAnimationFrame(step);
+  }
+
   items.forEach(function (item) {
     var el = document.getElementById(item.id);
     if (!el) return;
     var cached = null;
     try { cached = localStorage.getItem('stat-' + item.id); } catch (e) {}
     var initial = cached !== null ? cached : item.fallback;
-    el.textContent = initial; // 先显示缓存/兜底值（保证 0 也显示、不空白）
+    el.textContent = '0'; // 起始为 0，等待滚动
+    var revealed = false;
+    function reveal(n) {
+      if (revealed) return; // 只滚一次，取最先到达的真值
+      revealed = true;
+      rollTo(el, n, 900);
+    }
+    // 兜底值稍后亮相：给 fetch 一点优先时间，拿到真值就用真值
+    setTimeout(function () { reveal(initial); }, 600);
     fetch(item.url, { cache: 'no-store' })
       .then(function (r) { return r.ok ? r.text() : null; })
       .then(function (html) {
         if (!html) return;
         var n = countFromHtml(html);
         if (n >= 0) {
-          el.textContent = n;
           try { localStorage.setItem('stat-' + item.id, n); } catch (e) {}
+          reveal(n);
         }
       })
-      .catch(function () { /* 本地 file:// 等禁 fetch 场景，保留缓存/兜底值 */ });
+      .catch(function () { /* 本地 file:// 禁 fetch 场景，由兜底值滚动 */ });
   });
+})();
+
+/* ==========================================================
+   城池档案 · 城建天数（以建城之日起自动累计）
+   修改下方 FOUNDED 即可改起点，格式为 YYYY,MM,DD
+   ========================================================== */
+(function () {
+  var el = document.getElementById('cityDays');
+  if (!el) return;
+  var FOUNDED = [2026, 11, 16]; // 万里长城建城之日
+  var founded = new Date(FOUNDED[0], FOUNDED[1] - 1, FOUNDED[2]);
+
+  function update() {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var days = Math.max(0, Math.floor((today - founded) / 86400000));
+    return days;
+  }
+
+  var n = update();
+  var start = null;
+  function step(ts) {
+    if (start === null) start = ts;
+    var p = Math.min((ts - start) / 1100, 1);
+    var eased = 1 - Math.pow(1 - p, 3);
+    el.textContent = Math.round(eased * n);
+    if (p < 1) requestAnimationFrame(step);
+    else el.textContent = n;
+  }
+  requestAnimationFrame(step);
+  // 跨天自动更新（页面长时间开着时）
+  setInterval(function () {
+    var d = update();
+    if (parseInt(el.textContent, 10) !== d) el.textContent = d;
+  }, 60000);
 })();
