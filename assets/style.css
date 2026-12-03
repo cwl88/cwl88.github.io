@@ -392,6 +392,11 @@ details.snippet summary:hover{color:var(--ink)}
   border-bottom:1px dashed var(--tag-line);padding-bottom:2px;
 }
 .contact-card .val.pending{color:var(--ink-faint);font-weight:400;border-color:var(--line)}
+.contact-card .qr{
+  display:block;width:160px;height:auto;margin:16px 0 2px;
+  background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;
+  image-rendering:pixelated;
+}
 
 /* ===================== 页脚 ===================== */
 footer{
