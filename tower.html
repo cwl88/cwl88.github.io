@@ -39,46 +39,10 @@
 
 <section>
   <div class="wrap">
-    <div class="slots">
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">分类一 · 工具</div>
-        <div class="hint">你每天都会打开的那几个，值得单独列出来</div>
-      </div>
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">分类二 · 书单</div>
-        <div class="hint">读过的书，以及为什么推荐它</div>
-      </div>
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">分类三 · 常读站点</div>
-        <div class="hint">不是导航站，是一份会反复回访的短名单</div>
-      </div>
-      <div class="slot reveal">
-        <div class="plus">＋</div>
-        <div class="label">分类四 · 自用清单</div>
-        <div class="hint">清单、模板、提示词，随手可抄</div>
-      </div>
+    <div class="empty reveal">
+      <div class="empty-ico">◔</div>
+      <p>塔上正在布设新的地图。常用工具、书单与清单整理好后，就会在这里点亮。</p>
     </div>
-
-    <div class="note">
-      这一页目前是<b>空骨架</b>：原有的资源数量与条目已清空。建议按「分类 → 条目」两层结构往里填，条目多时再拆成独立页面。
-    </div>
-
-    <details class="snippet">
-      <summary>如何往塔上放一组资源</summary>
-      <div class="snippet-body">
-        <p>条目较少时（不超过 4 组），直接把下面的结构放进 <code>tower.html</code> 的 <code>&lt;div class="slots"&gt;</code>：</p>
-        <pre><code>&lt;div class="tile"&gt;
-  &lt;div class="tile-num"&gt;01 · 工具&lt;/div&gt;
-  &lt;h3&gt;分类名称&lt;/h3&gt;
-  &lt;p&gt;这一组里放了什么、适合什么时候用。&lt;/p&gt;
-  &lt;span class="tile-tag"&gt;3 个条目&lt;/span&gt;
-&lt;/div&gt;</code></pre>
-        <p>条目变多后，可以给每个分类单独建页（如 <code>tower-tools.html</code>），再在这里做入口。</p>
-      </div>
-    </details>
   </div>
 </section>
 
